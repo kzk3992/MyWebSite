@@ -4,11 +4,12 @@ export const workData: WorkDetailData = {
   index: "01",
   name: "Uzmera",
   lead: "音と動きで、練習を楽しく。吹奏楽や管楽器の個人練習を記録し、聴き比べるための、iPhone / iPad向け練習支援アプリです（公開中）。",
-  fact: "Uzmeraは、吹奏楽・管楽器奏者のための音楽練習アプリです。練習の録音、多重録音、録音同士の聴き比べができ、外部マイクでの使用を想定した横画面のチューナーとメトロノームを備えています。",
+  fact: "Uzmera（ウズメラ／うずめら）は、吹奏楽・管楽器奏者のための音楽練習アプリです。練習の録音、多重録音、録音同士の聴き比べができ、外部マイクでの使用を想定した横画面のチューナーとメトロノームを備えています。",
   jsonLd: {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: "Uzmera",
+    alternateName: ["ウズメラ", "うずめら"],
     applicationCategory: "MusicApplication",
     operatingSystem: "iOS 18.0+",
     author: { "@type": "Organization", name: "Mika Spark Studio", url: "https://mikaspark.com/" },

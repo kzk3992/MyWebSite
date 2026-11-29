@@ -4,7 +4,7 @@
 
 ## Products
 
-- [Uzmera](https://uzmera.mikaspark.com/): A music practice app for iOS for wind and brass players. Record practice takes, layer multitrack recordings, and compare performances side by side. Includes a tuner and metronome (landscape mode designed for external microphones). Free with ads; the one-time "Uzmera Plus" upgrade (¥490) removes ads and unlocks unlimited takes, 8-track recording, high-quality audio, and WAV export. Currently in preparation for release on the App Store.
+- [Uzmera](https://uzmera.mikaspark.com/): (Japanese reading: ウズメラ／うずめら) A music practice app for iOS for wind and brass players. Record practice takes, layer multitrack recordings, and compare performances side by side. Includes a tuner and metronome (landscape mode designed for external microphones). Free with ads; the one-time "Uzmera Plus" upgrade (¥490) removes ads and unlocks unlimited takes, 8-track recording, high-quality audio, and WAV export. Available on the App Store.
 - [Hirame](https://mikaspark.com/works/hirame/): An idea-training app for iOS that builds creative thinking through constraints. Available on the App Store.
 - [A Witch's Life (まほうのある暮らし)](https://mahou.mikaspark.com/): A browser game about quietly living the life of a witch. Free to play in the browser.
 - [Uzume-chan LINE Stickers](https://line.me/S/sticker/37956024): A set of 16 pixel-art stickers of Uzume-chan, the studio mascot, sold on the LINE Store for ¥190.
