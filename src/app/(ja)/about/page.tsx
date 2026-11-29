@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 const directions = ["Apps", "Games", "Tools", "Experiments"];
 
 const worksList = [
-  { number: "01", name: "Uzmera", note: "音と動きで、練習を楽しく。（公開準備中）", href: "/works/uzmera/" },
+  { number: "01", name: "Uzmera", note: "音と動きで、練習を楽しく。（公開中）", href: "/works/uzmera/" },
   { number: "02", name: "Hirame", note: "制約が、ひらめきを生む。（公開中）", href: "/works/hirame/" },
   { number: "03", name: "まほうのある暮らし", note: "魔法使いの一生を、静かに生きる。（公開中）", href: "/works/mahou/" },
   { number: "04", name: "ウズメちゃん LINEスタンプ", note: "ピクセルアートのLINEスタンプ（販売中）", href: "/works/uzume-stamps/" },
@@ -54,7 +54,7 @@ export default function AboutPage() {
           <div className={styles.proseBody}>
             <h2>好奇心を、動くかたちに。</h2>
             <p>
-              Mika Spark Studioは、長野県を拠点とする個人開発スタジオです。iOSアプリとゲームを企画・実装・公開・運営まで一人で手がけています。代表作は、音楽練習アプリ「Uzmera」（公開準備中）、アイデアトレーニングアプリ「Hirame」（公開中）、ブラウザゲーム「まほうのある暮らし」（公開中）です。
+              Mika Spark Studioは、長野県を拠点とする個人開発スタジオです。iOSアプリとゲームを企画・実装・公開・運営まで一人で手がけています。代表作は、音楽練習アプリ「Uzmera」（公開中）、アイデアトレーニングアプリ「Hirame」（公開中）、ブラウザゲーム「まほうのある暮らし」（公開中）です。
             </p>
             <p>
               新しいアイデア、便利な仕組み、遊び心のある体験を、ひとつずつ丁寧に形にして公開していきます。規模を追うよりも、使う人の日常に小さな変化を生むプロダクトを目指しています。

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/works/uzmera/" },
   openGraph: {
     title: "Uzmera | Mika Spark Studio",
-    description: "音と動きで、練習を楽しく。iPhone / iPad向け音楽練習アプリ（公開準備中）。",
+    description: "音と動きで、練習を楽しく。iPhone / iPad向け音楽練習アプリ（公開中）。",
     url: "/works/uzmera/",
   },
 };

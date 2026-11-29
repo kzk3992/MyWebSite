@@ -82,7 +82,7 @@ export const siteConfig = {
       description:
         "録音、メトロノーム、チューナー、楽譜の読み取りをひとつに。毎日の音楽練習を支えるアプリ。",
       href: "https://uzmera.mikaspark.com/",
-      appStoreUrl: null,
+      appStoreUrl: "https://apps.apple.com/jp/app/uzmera/id6816172496",
       screenshots: [],
     },
     {
