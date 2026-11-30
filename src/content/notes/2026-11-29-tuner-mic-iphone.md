@@ -92,7 +92,7 @@ Saramonic SR-C2003です。3.5mm TRSメス → USB-Cオスの短いケーブル�
 
 ぜひみなさんの使ってみたお声を聞かせて下さい。
 
-詳しくは [Uzmeraの紹介ページ](https://mikaspark.com/works/uzmera/) をご覧ください。
+Uzmera は [App Store](https://apps.apple.com/jp/app/uzmera/id6816172496) で公開中です。詳しくは [Uzmeraの紹介ページ](https://mikaspark.com/works/uzmera/) をご覧ください。
 
 ---
 
