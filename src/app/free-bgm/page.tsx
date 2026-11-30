@@ -5,6 +5,8 @@ import styles from "./free-bgm.module.css";
 // If the bucket URL ever changes, this is the only line to update.
 const DOWNLOAD_BASE = "https://dl.mikaspark.com/free-bgm/vol1";
 const ZIP_URL = `${DOWNLOAD_BASE}/FLUTE_and_CO_Vol1_A_Day_in_a_Port_Town.zip`;
+const DOWNLOAD_BASE_V2 = "https://dl.mikaspark.com/free-bgm/vol2";
+const ZIP_URL_V2 = `${DOWNLOAD_BASE_V2}/FLUTE_and_CO_Vol2_A_Night_at_the_Ballroom.zip`;
 const YOUTUBE_URL = "https://www.youtube.com/@FluteAndCo";
 
 type Track = { title: string; duration: string; file: string };
@@ -20,6 +22,20 @@ const tracks: Track[] = [
   { title: "Tide Below the Pier", duration: "2:56", file: "08-tide-below-the-pier.mp3" },
   { title: "Harbor Reflections", duration: "2:40", file: "09-harbor-reflections.mp3" },
   { title: "Beneath the Cedar Bough", duration: "1:28", file: "10-beneath-the-cedar-bough.mp3" },
+];
+
+const tracksVol2: Track[] = [
+  { title: "Opening Night", duration: "2:51", file: "01-opening-night.mp3" },
+  { title: "Tempo of the Avenue", duration: "3:00", file: "02-tempo-of-the-avenue.mp3" },
+  { title: "Dunes at Midnight", duration: "2:58", file: "03-dunes-at-midnight.mp3" },
+  { title: "Moonlit Promenade", duration: "2:59", file: "04-moonlit-promenade.mp3" },
+  { title: "Mambo at the Marina", duration: "3:02", file: "05-mambo-at-the-marina.mp3" },
+  { title: "Tailwind over the Malecon", duration: "3:00", file: "06-tailwind-over-the-malecon.mp3" },
+  { title: "Before the Light Fades", duration: "2:58", file: "07-before-the-light-fades.mp3" },
+  { title: "City Still Asleep", duration: "2:40", file: "08-city-still-asleep.mp3" },
+  { title: "Bass Sirocco", duration: "3:01", file: "09-bass-sirocco.mp3" },
+  { title: "Before the Streets Wake", duration: "2:57", file: "10-before-the-streets-wake.mp3" },
+  { title: "Last Set, Full House", duration: "2:32", file: "11-last-set-full-house.mp3" },
 ];
 
 /** FAQ本文とFAQPage JSON-LDは同じ正本から生成する（内容を一致させるため）。 */
@@ -45,6 +61,11 @@ const FAQ = [
       "Vol.1 is a set of 10 flute-and-piano jazz and bossa nova tracks (27 minutes in total) themed on a day in a port town. All 10 tracks can be downloaded as MP3 files from this page.",
   },
   {
+    question: 'What is Vol.2 "A Night at the Ballroom"?',
+    answer:
+      "Vol.2 is a set of 11 flute-and-big-band swing jazz tracks (31 minutes in total) themed on a night at the ballroom. All 11 tracks can be downloaded as MP3 files from this page.",
+  },
+  {
     question: "Do I need to ask permission before using a track?",
     answer: "No. Use within the license terms above does not require permission or notification.",
   },
@@ -67,6 +88,23 @@ const albumJsonLd = {
   })),
 };
 
+const albumJsonLdVol2 = {
+  "@context": "https://schema.org",
+  "@type": "MusicAlbum",
+  name: "A Night at the Ballroom (Vol.2)",
+  byArtist: { "@type": "MusicGroup", name: "FLUTE & CO." },
+  publisher: { "@type": "Organization", name: "Mika Spark Studio", url: "https://mikaspark.com/" },
+  genre: ["Jazz", "Swing"],
+  numTracks: tracksVol2.length,
+  url: "https://mikaspark.com/free-bgm/",
+  license: "https://mikaspark.com/free-bgm/#license",
+  track: tracksVol2.map((track, index) => ({
+    "@type": "MusicRecording",
+    position: index + 1,
+    name: track.title,
+  })),
+};
+
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -81,6 +119,7 @@ export default function FreeBgmPage() {
   return (
     <div className={styles.page}>
       <JsonLd data={albumJsonLd} />
+      <JsonLd data={albumJsonLdVol2} />
       <JsonLd data={faqJsonLd} />
       <header className={styles.topbar}>
         <p className={styles.brand}>FLUTE &amp; CO.</p>
@@ -143,6 +182,53 @@ export default function FreeBgmPage() {
                   aria-label={`Play ${track.title}`}
                 />
                 <a className={styles.trackDl} href={`${DOWNLOAD_BASE}/${track.file}`} download>
+                  Download
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className={styles.volume} aria-labelledby="vol2-heading">
+          <div className={styles.volumeHead}>
+            <img
+              className={styles.cover}
+              src="/brand/flute-and-co/vol2-cover.jpg"
+              alt="Cover art for Vol. 2 — A Night at the Ballroom (Opening Night)"
+              width={720}
+              height={720}
+              loading="lazy"
+            />
+            <div className={styles.volumeHeadText}>
+              <h2 id="vol2-heading" className={styles.volumeTitle}>
+                Vol. 2 — A Night at the Ballroom
+              </h2>
+              <p className={styles.volumeMeta}>Flute &amp; Big Band · Swing Jazz · 11 tracks · MP3 320 kbps</p>
+            </div>
+            <a className={styles.zipButton} href={ZIP_URL_V2}>
+              Download all (ZIP, 76 MB)
+            </a>
+          </div>
+          <p className={styles.volumeText}>
+            One night at the ballroom, with the flute out front of a full big band. Hot swing to
+            open the night, a moonlit ballad, a mambo at the marina, quiet city-morning pieces,
+            and a shout-chorus finale. For working, studying, or whenever the room needs energy.
+          </p>
+
+          <ol className={styles.tracks}>
+            {tracksVol2.map((track, index) => (
+              <li className={styles.track} key={track.file}>
+                <span className={styles.trackNo}>{String(index + 1).padStart(2, "0")}</span>
+                <span className={styles.trackTitle}>{track.title}</span>
+                <span className={styles.trackDuration}>{track.duration}</span>
+                <audio
+                  className={styles.player}
+                  controls
+                  preload="none"
+                  src={`${DOWNLOAD_BASE_V2}/${track.file}`}
+                  aria-label={`Play ${track.title}`}
+                />
+                <a className={styles.trackDl} href={`${DOWNLOAD_BASE_V2}/${track.file}`} download>
                   Download
                 </a>
               </li>
