@@ -7,6 +7,8 @@ const DOWNLOAD_BASE = "https://dl.mikaspark.com/free-bgm/vol1";
 const ZIP_URL = `${DOWNLOAD_BASE}/FLUTE_and_CO_Vol1_A_Day_in_a_Port_Town.zip`;
 const DOWNLOAD_BASE_V2 = "https://dl.mikaspark.com/free-bgm/vol2";
 const ZIP_URL_V2 = `${DOWNLOAD_BASE_V2}/FLUTE_and_CO_Vol2_A_Night_at_the_Ballroom.zip`;
+const DOWNLOAD_BASE_V3 = "https://dl.mikaspark.com/free-bgm/vol3";
+const ZIP_URL_V3 = `${DOWNLOAD_BASE_V3}/FLUTE_and_CO_Vol3_The_Velvet_Hour.zip`;
 const YOUTUBE_URL = "https://www.youtube.com/@FluteAndCo";
 
 type Track = { title: string; duration: string; file: string };
@@ -38,6 +40,19 @@ const tracksVol2: Track[] = [
   { title: "Last Set, Full House", duration: "2:32", file: "11-last-set-full-house.mp3" },
 ];
 
+const tracksVol3: Track[] = [
+  { title: "Low Tide at Midnight", duration: "2:40", file: "01-low-tide-at-midnight.mp3" },
+  { title: "Lamplight and Paper", duration: "2:39", file: "02-lamplight-and-paper.mp3" },
+  { title: "Midnight on the Avenue", duration: "2:29", file: "03-midnight-on-the-avenue.mp3" },
+  { title: "Three A.M. Tide", duration: "2:52", file: "04-three-am-tide.mp3" },
+  { title: "Before the Morning Breaks", duration: "2:50", file: "05-before-the-morning-breaks.mp3" },
+  { title: "Sunday in the Low Light", duration: "2:36", file: "06-sunday-in-the-low-light.mp3" },
+  { title: "Three AM Mahogany", duration: "2:39", file: "07-three-am-mahogany.mp3" },
+  { title: "After Hours at the Hearth", duration: "2:46", file: "08-after-hours-at-the-hearth.mp3" },
+  { title: "Where the Tide Sleeps", duration: "2:36", file: "09-where-the-tide-sleeps.mp3" },
+  { title: "Midnight at the Corner", duration: "2:42", file: "10-midnight-at-the-corner.mp3" },
+];
+
 /** FAQ本文とFAQPage JSON-LDは同じ正本から生成する（内容を一致させるため）。 */
 const FAQ = [
   {
@@ -64,6 +79,11 @@ const FAQ = [
     question: 'What is Vol.2 "A Night at the Ballroom"?',
     answer:
       "Vol.2 is a set of 11 flute-and-big-band swing jazz tracks (31 minutes in total) themed on a night at the ballroom. All 11 tracks can be downloaded as MP3 files from this page.",
+  },
+  {
+    question: 'What is Vol.3 "The Velvet Hour"?',
+    answer:
+      "Vol.3 is a set of 10 alto flute and vibraphone modal jazz tracks (27 minutes in total) themed on the last quiet hours of the night. All 10 tracks can be downloaded as MP3 files from this page.",
   },
   {
     question: "Do I need to ask permission before using a track?",
@@ -105,6 +125,23 @@ const albumJsonLdVol2 = {
   })),
 };
 
+const albumJsonLdVol3 = {
+  "@context": "https://schema.org",
+  "@type": "MusicAlbum",
+  name: "The Velvet Hour (Vol.3)",
+  byArtist: { "@type": "MusicGroup", name: "FLUTE & CO." },
+  publisher: { "@type": "Organization", name: "Mika Spark Studio", url: "https://mikaspark.com/" },
+  genre: ["Jazz", "Modal Jazz"],
+  numTracks: tracksVol3.length,
+  url: "https://mikaspark.com/free-bgm/",
+  license: "https://mikaspark.com/free-bgm/#license",
+  track: tracksVol3.map((track, index) => ({
+    "@type": "MusicRecording",
+    position: index + 1,
+    name: track.title,
+  })),
+};
+
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -120,6 +157,7 @@ export default function FreeBgmPage() {
     <div className={styles.page}>
       <JsonLd data={albumJsonLd} />
       <JsonLd data={albumJsonLdVol2} />
+      <JsonLd data={albumJsonLdVol3} />
       <JsonLd data={faqJsonLd} />
       <header className={styles.topbar}>
         <p className={styles.brand}>FLUTE &amp; CO.</p>
@@ -229,6 +267,53 @@ export default function FreeBgmPage() {
                   aria-label={`Play ${track.title}`}
                 />
                 <a className={styles.trackDl} href={`${DOWNLOAD_BASE_V2}/${track.file}`} download>
+                  Download
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className={styles.volume} aria-labelledby="vol3-heading">
+          <div className={styles.volumeHead}>
+            <img
+              className={styles.cover}
+              src="/brand/flute-and-co/vol3-cover.jpg"
+              alt="Cover art for Vol. 3 — The Velvet Hour (Low Tide at Midnight)"
+              width={720}
+              height={720}
+              loading="lazy"
+            />
+            <div className={styles.volumeHeadText}>
+              <h2 id="vol3-heading" className={styles.volumeTitle}>
+                Vol. 3 — The Velvet Hour
+              </h2>
+              <p className={styles.volumeMeta}>Alto Flute &amp; Vibraphone · Modal Jazz · 10 tracks · MP3 320 kbps</p>
+            </div>
+            <a className={styles.zipButton} href={ZIP_URL_V3}>
+              Download all (ZIP, 64 MB)
+            </a>
+          </div>
+          <p className={styles.volumeText}>
+            The velvet hour: an alto flute in its low, dark register, wrapped in the slow tremolo
+            of a vibraphone. Ten slow modal pieces for reading, deep focus, and the last quiet
+            hours of the night.
+          </p>
+
+          <ol className={styles.tracks}>
+            {tracksVol3.map((track, index) => (
+              <li className={styles.track} key={track.file}>
+                <span className={styles.trackNo}>{String(index + 1).padStart(2, "0")}</span>
+                <span className={styles.trackTitle}>{track.title}</span>
+                <span className={styles.trackDuration}>{track.duration}</span>
+                <audio
+                  className={styles.player}
+                  controls
+                  preload="none"
+                  src={`${DOWNLOAD_BASE_V3}/${track.file}`}
+                  aria-label={`Play ${track.title}`}
+                />
+                <a className={styles.trackDl} href={`${DOWNLOAD_BASE_V3}/${track.file}`} download>
                   Download
                 </a>
               </li>

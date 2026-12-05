@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://mikaspark.com"),
   title: "Free Jazz Flute BGM — FLUTE & CO.",
   description:
-    "Download free jazz flute background music for your videos, live streams and podcasts. Twenty-one tracks by FLUTE & CO., free to use with credit — including monetized content.",
+    "Download free jazz flute background music for your videos, live streams and podcasts. Thirty-one tracks by FLUTE & CO., free to use with credit — including monetized content.",
   keywords: [
     "free bgm",
     "jazz flute",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     url: "/free-bgm/",
     title: "Free Jazz Flute BGM — FLUTE & CO.",
     description:
-      "Jazz led by the flute, free to use as background music in your videos, streams and podcasts — with credit. Download the full Vol. 1 and Vol. 2 sets, or individual tracks.",
+      "Jazz led by the flute, free to use as background music in your videos, streams and podcasts — with credit. Download the full Vol. 1, Vol. 2 and Vol. 3 sets, or individual tracks.",
     siteName: "FLUTE & CO.",
   },
   twitter: {
