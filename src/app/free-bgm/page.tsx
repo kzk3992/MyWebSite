@@ -9,6 +9,8 @@ const DOWNLOAD_BASE_V2 = "https://dl.mikaspark.com/free-bgm/vol2";
 const ZIP_URL_V2 = `${DOWNLOAD_BASE_V2}/FLUTE_and_CO_Vol2_A_Night_at_the_Ballroom.zip`;
 const DOWNLOAD_BASE_V3 = "https://dl.mikaspark.com/free-bgm/vol3";
 const ZIP_URL_V3 = `${DOWNLOAD_BASE_V3}/FLUTE_and_CO_Vol3_The_Velvet_Hour.zip`;
+const DOWNLOAD_BASE_V4 = "https://dl.mikaspark.com/free-bgm/vol4";
+const ZIP_URL_V4 = `${DOWNLOAD_BASE_V4}/FLUTE_and_CO_Vol4_A_Cozy_Little_Christmas.zip`;
 const YOUTUBE_URL = "https://www.youtube.com/@FluteAndCo";
 
 type Track = { title: string; duration: string; file: string };
@@ -53,6 +55,19 @@ const tracksVol3: Track[] = [
   { title: "Midnight at the Corner", duration: "2:42", file: "10-midnight-at-the-corner.mp3" },
 ];
 
+const tracksVol4: Track[] = [
+  { title: "Mistletoe Walk", duration: "2:52", file: "01-mistletoe-walk.mp3" },
+  { title: "December by the Hearth", duration: "2:51", file: "02-december-by-the-hearth.mp3" },
+  { title: "December's First Waltz", duration: "2:31", file: "03-decembers-first-waltz.mp3" },
+  { title: "Tide Under Winter Light", duration: "2:54", file: "04-tide-under-winter-light.mp3" },
+  { title: "Tiptoeing Past the Pine", duration: "2:56", file: "05-tiptoeing-past-the-pine.mp3" },
+  { title: "Cedar and Candlelight", duration: "2:57", file: "06-cedar-and-candlelight.mp3" },
+  { title: "December Midnight Sway", duration: "2:40", file: "07-december-midnight-sway.mp3" },
+  { title: "Window by the Avenue", duration: "2:45", file: "08-window-by-the-avenue.mp3" },
+  { title: "Embers by the Hearth", duration: "2:55", file: "09-embers-by-the-hearth.mp3" },
+  { title: "Winter's Last Embers", duration: "2:42", file: "10-winters-last-embers.mp3" },
+];
+
 /** FAQ本文とFAQPage JSON-LDは同じ正本から生成する（内容を一致させるため）。 */
 const FAQ = [
   {
@@ -84,6 +99,11 @@ const FAQ = [
     question: 'What is Vol.3 "The Velvet Hour"?',
     answer:
       "Vol.3 is a set of 10 alto flute and vibraphone modal jazz tracks (27 minutes in total) themed on the last quiet hours of the night. All 10 tracks can be downloaded as MP3 files from this page.",
+  },
+  {
+    question: 'What is Vol.4 "A Cozy Little Christmas"?',
+    answer:
+      "Vol.4 is a set of 10 flute-and-piano Christmas jazz tracks (28 minutes in total) themed on a cozy Christmas by the hearth. All 10 tracks can be downloaded as MP3 files from this page.",
   },
   {
     question: "Do I need to ask permission before using a track?",
@@ -142,6 +162,23 @@ const albumJsonLdVol3 = {
   })),
 };
 
+const albumJsonLdVol4 = {
+  "@context": "https://schema.org",
+  "@type": "MusicAlbum",
+  name: "A Cozy Little Christmas (Vol.4)",
+  byArtist: { "@type": "MusicGroup", name: "FLUTE & CO." },
+  publisher: { "@type": "Organization", name: "Mika Spark Studio", url: "https://mikaspark.com/" },
+  genre: ["Jazz", "Christmas Jazz"],
+  numTracks: tracksVol4.length,
+  url: "https://mikaspark.com/free-bgm/",
+  license: "https://mikaspark.com/free-bgm/#license",
+  track: tracksVol4.map((track, index) => ({
+    "@type": "MusicRecording",
+    position: index + 1,
+    name: track.title,
+  })),
+};
+
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -158,6 +195,7 @@ export default function FreeBgmPage() {
       <JsonLd data={albumJsonLd} />
       <JsonLd data={albumJsonLdVol2} />
       <JsonLd data={albumJsonLdVol3} />
+      <JsonLd data={albumJsonLdVol4} />
       <JsonLd data={faqJsonLd} />
       <header className={styles.topbar}>
         <p className={styles.brand}>FLUTE &amp; CO.</p>
@@ -314,6 +352,54 @@ export default function FreeBgmPage() {
                   aria-label={`Play ${track.title}`}
                 />
                 <a className={styles.trackDl} href={`${DOWNLOAD_BASE_V3}/${track.file}`} download>
+                  Download
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className={styles.volume} aria-labelledby="vol4-heading">
+          <div className={styles.volumeHead}>
+            <img
+              className={styles.cover}
+              src="/brand/flute-and-co/vol4-cover.jpg"
+              alt="Cover art for Vol. 4 — A Cozy Little Christmas (Mistletoe Walk)"
+              width={720}
+              height={720}
+              loading="lazy"
+            />
+            <div className={styles.volumeHeadText}>
+              <h2 id="vol4-heading" className={styles.volumeTitle}>
+                Vol. 4 — A Cozy Little Christmas
+              </h2>
+              <p className={styles.volumeMeta}>Flute &amp; Piano · Christmas Jazz · 10 tracks · MP3 320 kbps</p>
+            </div>
+            <a className={styles.zipButton} href={ZIP_URL_V4}>
+              Download all (ZIP, 64 MB)
+            </a>
+          </div>
+          <p className={styles.volumeText}>
+            A cozy little Christmas: a concert flute singing over a classic piano trio —
+            swinging piano, walking double bass, brushed drums, and sleigh bells tucked into
+            the corners. Ten original Christmas jazz pieces for holiday evenings, family
+            dinners, and slow nights by the fire.
+          </p>
+
+          <ol className={styles.tracks}>
+            {tracksVol4.map((track, index) => (
+              <li className={styles.track} key={track.file}>
+                <span className={styles.trackNo}>{String(index + 1).padStart(2, "0")}</span>
+                <span className={styles.trackTitle}>{track.title}</span>
+                <span className={styles.trackDuration}>{track.duration}</span>
+                <audio
+                  className={styles.player}
+                  controls
+                  preload="none"
+                  src={`${DOWNLOAD_BASE_V4}/${track.file}`}
+                  aria-label={`Play ${track.title}`}
+                />
+                <a className={styles.trackDl} href={`${DOWNLOAD_BASE_V4}/${track.file}`} download>
                   Download
                 </a>
               </li>
