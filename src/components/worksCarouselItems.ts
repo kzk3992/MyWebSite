@@ -24,12 +24,21 @@ export type CarouselItem = {
   ctaLabel: string;
   storeUrl: string | null;
   storeLabel: string;
-  /** 作品詳細ページ（日本語のみ。第1弾では /works/ 一覧の静的リストからリンクする） */
+  /** カルーセルと作品一覧から開く、サイト内の作品詳細ページ（現在は日本語のみ） */
   detailHref: string | null;
   visual: CarouselVisual;
 };
 
 type Copy = { ja: string; en: string };
+
+// サイト内に詳細ページがある作品だけを登録する。ない作品は公式サイトなどの主リンクを開く。
+const detailPaths: Readonly<Record<string, string | undefined>> = {
+  uzmera: "/works/uzmera/",
+  hirame: "/works/hirame/",
+  amishirube: amishirube.href,
+  mahou: "/works/mahou/",
+  "uzume-line-stickers": "/works/uzume-stamps/",
+};
 
 // products / goodsItems に項目がない表示用の文言だけを slug ごとに持つ。
 const presentation: Record<string, { accent: string; status?: Copy; cta: Copy; label: Copy }> = {
@@ -78,7 +87,7 @@ function fromProduct(product: Product, locale: Locale): CarouselItem {
     ctaLabel: ja ? view.cta.ja : view.cta.en,
     storeUrl: product.appStoreUrl,
     storeLabel: ja ? "App Storeで見る" : "View on the App Store",
-    detailHref: ja && !product.internal ? `/works/${product.slug}/` : null,
+    detailHref: detailPaths[product.slug] ?? null,
     visual: productVisual(product, locale),
   };
 }
@@ -99,7 +108,7 @@ function fromGoods(item: GoodsItem, locale: Locale): CarouselItem {
     ctaLabel: ja ? "LINEストアで見る" : "View in LINE Store",
     storeUrl: null,
     storeLabel: "",
-    detailHref: ja ? "/works/uzume-stamps/" : null,
+    detailHref: detailPaths[item.id] ?? null,
     visual: { kind: "image", src: item.image, width: 370, height: 320, alt: ja ? item.ja : item.en, fit: "contain", position: "50% 60%", background: "linear-gradient(165deg, #ffffff, #f1f1ed)", pixelated: true },
   };
 }

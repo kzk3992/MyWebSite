@@ -27,7 +27,8 @@ const text = {
     controls: "カルーセルの操作",
     previous: "前の作品",
     next: "次の作品",
-    bringFront: (title: string) => `${title} を前面に表示`,
+    open: (title: string) => `${title} のページを開く`,
+    more: "詳細を見る",
     show: (title: string) => `${title} を表示`,
     slide: (index: number, total: number) => `${total}件中${index}件目`,
     hint: "カードが回ります",
@@ -38,7 +39,8 @@ const text = {
     controls: "Carousel controls",
     previous: "Previous work",
     next: "Next work",
-    bringFront: (title: string) => `Bring ${title} to the front`,
+    open: (title: string, hasJapaneseDetail: boolean) => `Open ${title}${hasJapaneseDetail ? " (in Japanese)" : ""}`,
+    more: "Details in Japanese",
     show: (title: string) => `Show ${title}`,
     slide: (index: number, total: number) => `${index} of ${total}`,
     hint: "Rotate the cards",
@@ -127,7 +129,7 @@ export function WorksCarousel({ items, locale }: { items: CarouselItem[]; locale
   const tiltRefs = useRef<(HTMLDivElement | null)[]>([]);
   const detailRef = useRef<HTMLDivElement>(null);
   const wrapRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const cardRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const shadeRefs = useRef<(HTMLSpanElement | null)[]>([]);
   // 奥のカードの「透け」は opacity ではなく白い霧で表す。カードを半透明にすると中央のロゴが透けて見え、
   // iOS Safari では opacity/filter 付きの要素の前後判定が崩れてロゴが手前に描かれることがあるため。
@@ -194,7 +196,7 @@ export function WorksCarousel({ items, locale }: { items: CarouselItem[]; locale
     };
 
     const onPointerDown = (event: PointerEvent) => {
-      if (event.button !== 0) return;
+      if (event.button !== 0 || !event.isPrimary) return;
       dragging = true; captured = false; pointerId = event.pointerId;
       startX = lastX = event.clientX; startTarget = target; lastT = performance.now(); velocity = 0;
       suppressClick.current = false;
@@ -242,14 +244,15 @@ export function WorksCarousel({ items, locale }: { items: CarouselItem[]; locale
     const onFocusIn = () => { focused = true; };
     const onFocusOut = (event: FocusEvent) => { if (!root.contains(event.relatedTarget as Node | null)) focused = false; };
 
-    // カード内の画像をつかむとブラウザ標準の画像ドラッグが始まり、pointer が途切れるので止める
+    // ブラウザ標準のリンク/画像ドラッグを止めて、カルーセルのスワイプを優先する。
     const onDragStart = (event: DragEvent) => event.preventDefault();
     stage.addEventListener("dragstart", onDragStart);
     stage.addEventListener("wheel", onWheel, { passive: false });
     stage.addEventListener("pointerdown", onPointerDown);
     stage.addEventListener("pointermove", onPointerMove);
-    stage.addEventListener("pointerup", endDrag);
-    stage.addEventListener("pointercancel", endDrag);
+    // キャプチャ前にステージの外で離してもドラッグ状態を解除する。
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
     stage.addEventListener("pointerenter", onEnter);
     stage.addEventListener("pointerleave", onLeave);
     root.addEventListener("focusin", onFocusIn);
@@ -323,8 +326,8 @@ export function WorksCarousel({ items, locale }: { items: CarouselItem[]; locale
       stage.removeEventListener("wheel", onWheel);
       stage.removeEventListener("pointerdown", onPointerDown);
       stage.removeEventListener("pointermove", onPointerMove);
-      stage.removeEventListener("pointerup", endDrag);
-      stage.removeEventListener("pointercancel", endDrag);
+      window.removeEventListener("pointerup", endDrag);
+      window.removeEventListener("pointercancel", endDrag);
       stage.removeEventListener("pointerenter", onEnter);
       stage.removeEventListener("pointerleave", onLeave);
       root.removeEventListener("focusin", onFocusIn);
@@ -383,6 +386,7 @@ export function WorksCarousel({ items, locale }: { items: CarouselItem[]; locale
                 const angle = relativeSlot(index, 0, total) * SLOT_DEG;
                 const depth = depthStyle(angle);
                 const eager = Math.abs(angle) <= SLOT_DEG;
+                const external = !item.detailHref && item.external;
                 return (
                   <div
                     key={item.id}
@@ -395,16 +399,22 @@ export function WorksCarousel({ items, locale }: { items: CarouselItem[]; locale
                     aria-label={copy.slide(index + 1, total)}
                   >
                     <div className={styles.bob} style={{ animationDuration: `${5.4 + (index % 3) * 0.4}s`, animationDelay: `${-1.3 * index}s` }}>
-                      <button
+                      <a
                         ref={(element) => { cardRefs.current[index] = element; }}
-                        type="button"
+                        href={item.detailHref ?? item.href}
+                        hrefLang={item.detailHref ? "ja" : undefined}
+                        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        draggable={false}
                         className={styles.card}
                         style={{ "--ac": item.accent, filter: depth.filter } as CSSProperties}
                         tabIndex={depth.hidden ? -1 : 0}
-                        aria-label={copy.bringFront(item.title)}
-                        onClick={() => {
-                          if (suppressClick.current) { suppressClick.current = false; return; }
-                          controller.current?.goTo(index);
+                        aria-label={copy.open(item.title, Boolean(item.detailHref))}
+                        onClick={(event) => {
+                          // ドラッグ直後にポインターが生成するクリックのみ止める。Enter 等の起動は止めない。
+                          if (suppressClick.current && event.detail > 0) {
+                            suppressClick.current = false;
+                            event.preventDefault();
+                          }
                         }}
                       >
                         <span className={styles.art}>
@@ -417,7 +427,7 @@ export function WorksCarousel({ items, locale }: { items: CarouselItem[]; locale
                           <span className={styles.summary}>{item.summary}</span>
                         </span>
                         <span ref={(element) => { fogRefs.current[index] = element; }} className={styles.fog} style={{ opacity: 1 - depth.opacity }} />
-                      </button>
+                      </a>
                     </div>
                   </div>
                 );
@@ -481,9 +491,9 @@ export function WorksCarousel({ items, locale }: { items: CarouselItem[]; locale
                 <span className={styles.indexStatus}>{item.status}</span>
               </span>
               <span className={styles.indexLinks}>
-                <a href={item.href} {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{item.ctaLabel} →</a>
+                <a href={item.href} hrefLang={item.href === item.detailHref ? "ja" : undefined} {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{item.ctaLabel} →</a>
                 {item.storeUrl && <a href={item.storeUrl} target="_blank" rel="noopener noreferrer">{item.storeLabel} →</a>}
-                {item.detailHref && <a href={item.detailHref}>詳細を見る →</a>}
+                {item.detailHref && item.detailHref !== item.href && <a href={item.detailHref} hrefLang="ja">{copy.more} →</a>}
               </span>
             </li>
           ))}

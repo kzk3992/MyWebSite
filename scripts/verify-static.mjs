@@ -184,6 +184,14 @@ for (const [route, firstWork, links, stickerName] of worksPages) {
   const worksHtml = readFileSync(routeFile(route), "utf8");
   if (!worksHtml.includes("<title>Works | Mika Spark Studio</title>")) failures.push(`${route}: タイトルがありません`);
   if (!worksHtml.includes('aria-roledescription="carousel"')) failures.push(`${route}: カルーセルがありません`);
+  // 浮遊カードの本体が、JavaScriptなしでも開けるサイト内の詳細リンクであること。
+  const floatingCards = worksHtml.match(/<section[^>]+aria-roledescription="carousel"[^>]*>([\s\S]*?)<\/section>/)?.[1].match(/<a\b[^>]*draggable="false"[^>]*>/g) ?? [];
+  for (const path of ["/works/uzmera/", "/works/hirame/", amishirube, "/works/mahou/", "/works/uzume-stamps/"]) {
+    const card = floatingCards.find((anchor) => anchor.includes(`href="${path}"`));
+    if (!card || !card.includes('hrefLang="ja"') || card.includes('target="_blank"')) {
+      failures.push(`${route}: ${path} を開く浮遊カードがありません`);
+    }
+  }
   const detailTitle = worksHtml.match(/<h2 class="[^"]*detailTitle[^"]*">([^<]+)<\/h2>/);
   if (!detailTitle || detailTitle[1] !== firstWork) failures.push(`${route}: 初期表示の作品が ${firstWork} ではありません`);
   for (const href of links) if (!worksHtml.includes(`href="${href}"`)) failures.push(`${route}: ${href} へのリンクがありません`);
