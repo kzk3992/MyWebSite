@@ -1,5 +1,6 @@
 import type { WorkDetailData } from "@/app/(ja)/works/detail";
 import { siteConfig } from "@/config/site";
+import { workData as amishirube } from "@/content/works/amishirube";
 import { workData as hirame } from "@/content/works/hirame";
 import { workData as mahou } from "@/content/works/mahou";
 import { workData as uzmera } from "@/content/works/uzmera";
@@ -9,6 +10,7 @@ import { workData as uzumeStamps } from "@/content/works/uzume-stamps";
 export const worksBySlug: Record<string, WorkDetailData> = {
   uzmera,
   hirame,
+  amishirube,
   mahou,
   "uzume-stamps": uzumeStamps,
 };

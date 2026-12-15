@@ -65,7 +65,7 @@ export default function PrivacyIndexPage() {
       <Section eyebrow="Choose a product" title="プライバシーポリシー一覧">
         <nav className={styles.policyList} aria-label="プロダクト別プライバシーポリシー">
           {legalProducts.map((product, index) => (
-            <a href={`${product.href}privacy/`} key={product.slug} target="_blank" rel="noopener noreferrer">
+            <a href={`${product.href}privacy/`} key={product.slug} target={product.internal ? undefined : "_blank"} rel={product.internal ? undefined : "noopener noreferrer"}>
               <span className={styles.policyNumber}>{String(index + 1).padStart(2, "0")}</span>
               <span><b>{product.name}</b><small>{product.platform} · Privacy Policy</small></span>
               <span className={styles.policyArrow} aria-hidden="true">→</span>

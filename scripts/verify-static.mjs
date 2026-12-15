@@ -3,7 +3,11 @@ import { join } from "node:path";
 
 const outputDirectory = join(process.cwd(), "out");
 
+const amishirube = "/works/amishirube/";
+const amishirubeRoutes = ["", "privacy/", "terms/", "support/"].map((suffix) => amishirube + suffix);
+
 const routes = [
+  ...amishirubeRoutes,
   "/",
   "/works/",
   "/works/uzmera/",
@@ -81,7 +85,7 @@ for (const [japaneseRoute, englishRoute] of localizedRoutePairs) {
   if (!englishHtml.includes(`href="${japaneseRoute}" hrefLang="ja"`)) failures.push(`${englishRoute}: 対応日本語ページへの切替がありません`);
 }
 
-for (const requiredFile of ["404.html", "robots.txt", "sitemap.xml", "app-ads.txt", "apps/hirame/app-ads.txt"]) {
+for (const requiredFile of ["404.html", "robots.txt", "sitemap.xml", "app-ads.txt", "apps/hirame/app-ads.txt", "works/amishirube.md"]) {
   if (!existsSync(join(outputDirectory, requiredFile))) {
     failures.push(`${requiredFile}: 出力されていません`);
   }
@@ -106,6 +110,7 @@ const brandFiles = [
   "brand/icons/arrow-left.png",
   "brand/icons/arrow-right.png",
   "brand/hirame/app-icon.jpg",
+  ...["icon", "landscape", "needles", "counter", "photo"].map((name) => `brand/amishirube/${name}.webp`),
   "brand/hirame/screens/home.jpg",
   "brand/hirame/screens/association.jpg",
   "brand/hirame/screens/association-clear.jpg",
@@ -170,10 +175,10 @@ if (!englishRootHtml.includes('href="/en/works/"')) failures.push("English Heade
 if (!englishRootHtml.includes('href="https://hirame.mikaspark.com/en/privacy/"')) failures.push("English Footer: Privacyリンクがありません");
 if (!englishRootHtml.includes('href="https://hirame.mikaspark.com/en/terms/"')) failures.push("English Footer: Termsリンクがありません");
 
-// Works ページ：初期表示（Uzmera が正面）が静的HTMLに含まれ、4作品すべてへのリンクがあること
+// Works ページ：初期表示（Uzmera が正面）が静的HTMLに含まれ、全作品へのリンクがあること
 const worksPages = [
-  ["/works/", "Uzmera", ["https://uzmera.mikaspark.com/", "https://hirame.mikaspark.com/", "https://apps.apple.com/jp/app/hirame/id6808982302", "https://mahou.mikaspark.com/", "https://line.me/S/sticker/37956024"], "ウズメちゃん"],
-  ["/en/works/", "Uzmera", ["https://uzmera.mikaspark.com/", "https://hirame.mikaspark.com/en/", "https://apps.apple.com/jp/app/hirame/id6808982302", "https://mahou.mikaspark.com/", "https://line.me/S/sticker/37956024"], "Uzume-chan"],
+  ["/works/", "Uzmera", [amishirube, "https://uzmera.mikaspark.com/", "https://hirame.mikaspark.com/", "https://apps.apple.com/jp/app/hirame/id6808982302", "https://mahou.mikaspark.com/", "https://line.me/S/sticker/37956024"], "ウズメちゃん"],
+  ["/en/works/", "Uzmera", [amishirube, "https://uzmera.mikaspark.com/", "https://hirame.mikaspark.com/en/", "https://apps.apple.com/jp/app/hirame/id6808982302", "https://mahou.mikaspark.com/", "https://line.me/S/sticker/37956024"], "Uzume-chan"],
 ];
 for (const [route, firstWork, links, stickerName] of worksPages) {
   const worksHtml = readFileSync(routeFile(route), "utf8");
@@ -267,6 +272,20 @@ const sitemapXml = readFileSync(join(outputDirectory, "sitemap.xml"), "utf8");
 for (const [, englishRoute] of localizedRoutePairs) {
   if (!sitemapXml.includes(`<loc>https://mikaspark.com${englishRoute}</loc>`)) failures.push(`sitemap: ${englishRoute} がありません`);
 }
+for (const route of amishirubeRoutes) {
+  const url = "https://mikaspark.com" + route;
+  const page = readFileSync(routeFile(route), "utf8");
+  if (!sitemapXml.includes(`<loc>${url}</loc>`)) failures.push(`sitemap: ${route} がありません`);
+  if (!page.includes(`rel="canonical" href="${url}"`)) failures.push(`${route}: canonicalが正しくありません`);
+  for (const other of amishirubeRoutes) {
+    if (route !== other && !page.includes(`href="${other}"`)) failures.push(`${route}: ${other} へのリンクがありません`);
+  }
+}
+for (const route of ["/privacy/", "/terms/", "/support/", "/en/support/"]) {
+  const href = amishirube + route.replace(/^\/(en\/)?/, "");
+  if (!readFileSync(routeFile(route), "utf8").includes(`href="${href}"`)) failures.push(`${route}: ${href} へのリンクがありません`);
+}
+
 if (!sitemapXml.includes('hreflang="en"')) failures.push("sitemap: en hreflangがありません");
 
 if (failures.length > 0) {

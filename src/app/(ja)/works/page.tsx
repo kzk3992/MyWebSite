@@ -5,7 +5,7 @@ import { localizedAlternates } from "@/i18n/site";
 
 export const metadata: Metadata = {
   title: "Works",
-  description: "Mika Spark Studioの作品一覧。Uzmera、Hirame、まほうのある暮らし、ウズメちゃんLINEスタンプを紹介します。",
+  description: "Mika Spark Studioの作品一覧。Uzmera、Hirame、あみしるべ、まほうのある暮らし、ウズメちゃんLINEスタンプを紹介します。",
   alternates: localizedAlternates("/works/", "/en/works/"),
   openGraph: {
     title: "Works | Mika Spark Studio",

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   },
 };
 
-// 個別サポートページがある作品（Hirame / Uzmera）は直接そこへ。ブラウザゲーム（まほうのある暮らし）はメール窓口へ。
+// 個別サポートページがある作品（Hirame / Uzmera / あみしるべ）は直接そこへ。ブラウザゲーム（まほうのある暮らし）はメール窓口へ。
 function supportHref(product: { slug: string; name: string; href: string; internal: boolean }) {
   if (product.internal || product.slug === "hirame" || product.slug === "uzmera") {
     return `${product.href}support/`;

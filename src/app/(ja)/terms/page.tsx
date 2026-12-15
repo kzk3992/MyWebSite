@@ -34,7 +34,7 @@ export default function TermsIndexPage() {
       <Section eyebrow="Choose a product" title="利用規約一覧">
         <nav className={styles.policyList} aria-label="プロダクト別利用規約">
           {legalProducts.map((product, index) => (
-            <a href={`${product.href}terms/`} key={product.slug} target="_blank" rel="noopener noreferrer">
+            <a href={`${product.href}terms/`} key={product.slug} target={product.internal ? undefined : "_blank"} rel={product.internal ? undefined : "noopener noreferrer"}>
               <span className={styles.policyNumber}>{String(index + 1).padStart(2, "0")}</span>
               <span><b>{product.name}</b><small>{product.platform} · Terms of Use</small></span>
               <span className={styles.policyArrow} aria-hidden="true">→</span>

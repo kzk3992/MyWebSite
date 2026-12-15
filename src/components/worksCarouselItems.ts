@@ -1,4 +1,4 @@
-import { goodsItems, hirameEnglish, mahouEnglish, siteConfig, uzmeraEnglish, type GoodsItem, type Product } from "@/config/site";
+import { amishirube, amishirubeEnglish, goodsItems, hirameEnglish, mahouEnglish, siteConfig, uzmeraEnglish, type GoodsItem, type Product } from "@/config/site";
 import type { Locale } from "@/i18n/site";
 
 // Works ページのカルーセル専用の共通型。siteConfig の型は変えず、products と goodsItems をここで変換する。
@@ -33,6 +33,7 @@ type Copy = { ja: string; en: string };
 
 // products / goodsItems に項目がない表示用の文言だけを slug ごとに持つ。
 const presentation: Record<string, { accent: string; status?: Copy; cta: Copy; label: Copy }> = {
+  amishirube: { accent: "#c08da9", status: { ja: "公開準備中", en: "Coming soon" }, cta: { ja: "あみしるべを見る", en: "Explore in Japanese" }, label: { ja: "iOS APP", en: "iOS APP" } },
   uzmera: { accent: "#e58aa5", status: { ja: "公開中", en: "Available" }, cta: { ja: "公式サイトを見る", en: "Visit official site" }, label: { ja: "iOS APP", en: "iOS APP" } },
   hirame: { accent: "#e8b64c", cta: { ja: "機能を見る", en: "View features" }, label: { ja: "iOS APP", en: "iOS APP" } },
   mahou: { accent: "#8b7fd6", status: { ja: "公開中", en: "Available" }, cta: { ja: "ブラウザで今すぐ遊ぶ", en: "Play in browser" }, label: { ja: "BROWSER GAME", en: "BROWSER GAME" } },
@@ -48,6 +49,9 @@ const categoryLabel: Record<Product["category"], Copy> = {
 function productVisual(product: Product, locale: Locale): CarouselVisual {
   const ja = locale === "ja";
   if (product.slug === "mahou") return { kind: "mahou" };
+  if (product.slug === "amishirube") {
+    return { kind: "image", src: "/brand/amishirube/icon.webp", width: 512, height: 512, alt: ja ? "あみしるべ アプリアイコン" : "Amishirube app icon", fit: "contain", position: "50% 50%", background: "url(/brand/amishirube/landscape.webp) center 83% / cover #ffedd5", appIcon: true };
+  }
   if (product.slug === "uzmera") {
     return { kind: "image", src: "/brand/uzmera/app-icon.png", width: 1254, height: 1254, alt: ja ? "Uzmera アプリアイコン" : "Uzmera app icon", fit: "contain", position: "50% 50%", background: "linear-gradient(180deg, #2c1e2b 0%, #4a2f3f 52%, #774452 100%)", appIcon: true, squareIcon: true };
   }
@@ -74,7 +78,7 @@ function fromProduct(product: Product, locale: Locale): CarouselItem {
     ctaLabel: ja ? view.cta.ja : view.cta.en,
     storeUrl: product.appStoreUrl,
     storeLabel: ja ? "App Storeで見る" : "View on the App Store",
-    detailHref: ja ? `/works/${product.slug}/` : null,
+    detailHref: ja && !product.internal ? `/works/${product.slug}/` : null,
     visual: productVisual(product, locale),
   };
 }
@@ -100,7 +104,7 @@ function fromGoods(item: GoodsItem, locale: Locale): CarouselItem {
   };
 }
 
-/** 並び順：Uzmera → Hirame → まほうのある暮らし → LINEスタンプ（2026-11-20 決定） */
+/** 並び順：Uzmera → Hirame → あみしるべ → まほうのある暮らし → LINEスタンプ */
 export function buildCarouselItems(locale: Locale): CarouselItem[] {
   const ja = locale === "ja";
   const bySlug = (slug: string) => siteConfig.products.find((product) => product.slug === slug)!;
@@ -111,6 +115,7 @@ export function buildCarouselItems(locale: Locale): CarouselItem[] {
   return [
     fromProduct(uzmera, locale),
     fromProduct(hirame, locale),
+    fromProduct(ja ? amishirube : amishirubeEnglish, locale),
     fromProduct(mahou, locale),
     ...(stickers ? [fromGoods(stickers, locale)] : []),
   ];

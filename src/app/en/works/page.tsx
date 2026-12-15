@@ -5,7 +5,7 @@ import { englishAlternates } from "@/i18n/site";
 
 export const metadata: Metadata = {
   title: "Works",
-  description: "Works by Mika Spark Studio: Uzmera, Hirame, Mahou no Aru Kurashi, and the Uzume-chan LINE stickers.",
+  description: "Works by Mika Spark Studio: Uzmera, Hirame, Amishirube, Mahou no Aru Kurashi, and the Uzume-chan LINE stickers.",
   alternates: englishAlternates("/works/", "/en/works/"),
   openGraph: {
     title: "Works | Mika Spark Studio",

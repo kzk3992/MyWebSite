@@ -4,8 +4,12 @@ export const localeRoutes = {
   "/": "/en/",
   "/works/": "/en/works/",
   "/goods/": "/en/goods/",
+  "/works/amishirube/": "/en/works/",
+  "/works/amishirube/privacy/": "/en/works/",
+  "/works/amishirube/terms/": "/en/works/",
   "/about/": "/en/about/",
   "/support/": "/en/support/",
+  "/works/amishirube/support/": "/en/support/",
   // 一覧ページ（日本語のみ）の英語版はないので、英語トップへ
   "/privacy/": "/en/",
   "/terms/": "/en/",

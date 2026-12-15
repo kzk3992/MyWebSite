@@ -98,6 +98,18 @@ export const siteConfig = {
       appStoreUrl: null,
       screenshots: [],
     },
+    {
+      slug: "amishirube",
+      internal: true,
+      name: "あみしるべ",
+      category: "App",
+      platform: "iPhone",
+      tagline: "編みかけに、しおりを。",
+      description: "目数と段数を声で数えて、途中の一枚も編み上がりも残せる編み物カウンター。",
+      href: "/works/amishirube/",
+      appStoreUrl: null,
+      screenshots: ["/brand/amishirube/counter.webp", "/brand/amishirube/photo.webp"],
+    },
   ] satisfies readonly Product[],
 } as const;
 
@@ -135,6 +147,15 @@ export const mahouEnglish: Product = {
   tagline: "Live a quiet life, as a wizard.",
   description:
     "A life-simulation game set in a world of magic: be born, learn, work, and grow old, one choice at a time. Play instantly in your browser.",
+};
+
+export const amishirube: Product = siteConfig.products[3];
+
+export const amishirubeEnglish: Product = {
+  ...amishirube,
+  name: "Amishirube",
+  tagline: "A bookmark for your knitting.",
+  description: "Count stitches and rows by voice in Japanese. Save photos along the way.",
 };
 
 // LINEスタンプショップのURL（2026-11-13 販売開始）。

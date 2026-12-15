@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/Container";
 import { Section } from "@/components/Section";
 import { englishContent } from "@/content/en";
-import { hirameEnglish, mahouEnglish, siteConfig, uzmeraEnglish } from "@/config/site";
+import { amishirubeEnglish, hirameEnglish, mahouEnglish, siteConfig, uzmeraEnglish } from "@/config/site";
 import { englishAlternates } from "@/i18n/site";
 import styles from "../../content.module.css";
 
@@ -27,6 +27,7 @@ function supportHref(product: { slug: string; name: string; href: string; intern
 }
 
 function supportDescription(product: { slug: string; tagline: string; platform: string }) {
+  if (product.slug === "amishirube") return "Support for the iPhone knitting counter (in Japanese)";
   if (product.slug === "mahou") {
     return `${product.tagline} — Contact support by email`;
   }
@@ -34,7 +35,7 @@ function supportDescription(product: { slug: string; tagline: string; platform: 
 }
 
 export default function EnglishSupportPage() {
-  const products = [hirameEnglish, uzmeraEnglish, mahouEnglish];
+  const products = [hirameEnglish, uzmeraEnglish, mahouEnglish, amishirubeEnglish];
   return (
     <>
       <section className={styles.pageHero}>

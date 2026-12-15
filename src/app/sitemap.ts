@@ -14,6 +14,8 @@ const localizedRoutes = [
 
 const japaneseOnlyRoutes = ["/privacy/", "/terms/", "/works/uzmera/", "/works/hirame/", "/works/mahou/", "/works/uzume-stamps/"] as const;
 
+const amishirubeRoutes = ["/works/amishirube/", "/works/amishirube/support/", "/works/amishirube/privacy/", "/works/amishirube/terms/"] as const;
+
 const englishOnlyRoutes = ["/free-bgm/"] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -25,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
     return [japanese, english].map((route) => ({
       url: new URL(route, siteConfig.baseUrl).toString(),
-      lastModified: new Date("2026-09-08"),
+      lastModified: new Date(["/works/", "/en/works/", "/about/", "/support/", "/en/support/"].includes(route) ? "2026-12-15" : "2026-09-08"),
       changeFrequency: route === "/" || route === "/en/" ? "monthly" as const : "yearly" as const,
       priority: route === "/" ? 1 : route === "/en/" ? 0.9 : route.endsWith("/works/") ? 0.9 : 0.6,
       alternates: { languages },
@@ -34,9 +36,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...localizedEntries,
-    ...japaneseOnlyRoutes.map((route) => ({
+    ...[...japaneseOnlyRoutes, ...amishirubeRoutes].map((route) => ({
       url: new URL(route, siteConfig.baseUrl).toString(),
-      lastModified: new Date("2026-09-08"),
+      lastModified: new Date(route.startsWith("/works/amishirube/") || route === "/privacy/" || route === "/terms/" ? "2026-12-15" : "2026-09-08"),
       changeFrequency: "yearly" as const,
       priority: 0.5,
     })),

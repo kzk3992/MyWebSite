@@ -24,6 +24,7 @@ const worksList = [
   { number: "02", name: "Hirame", note: "制約が、ひらめきを生む。（公開中）", href: "/works/hirame/" },
   { number: "03", name: "まほうのある暮らし", note: "魔法使いの一生を、静かに生きる。（公開中）", href: "/works/mahou/" },
   { number: "04", name: "ウズメちゃん LINEスタンプ", note: "ピクセルアートのLINEスタンプ（販売中）", href: "/works/uzume-stamps/" },
+  { number: "05", name: "あみしるべ", note: "編みかけに、しおりを。（公開準備中）", href: "/works/amishirube/" },
 ];
 
 export default function AboutPage() {
