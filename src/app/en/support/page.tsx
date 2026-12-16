@@ -27,7 +27,7 @@ function supportHref(product: { slug: string; name: string; href: string; intern
 }
 
 function supportDescription(product: { slug: string; tagline: string; platform: string }) {
-  if (product.slug === "amishirube") return "Support for the iPhone knitting counter (in Japanese)";
+  if (product.slug === "amishirube") return "Voice commands, project photos and restoring purchases";
   if (product.slug === "mahou") {
     return `${product.tagline} — Contact support by email`;
   }

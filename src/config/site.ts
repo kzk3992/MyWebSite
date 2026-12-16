@@ -1,3 +1,5 @@
+import { appPath } from "@/i18n/amishirube";
+
 export type ProductCategory = "App" | "Game" | "Tool" | "Experiment";
 
 export type Product = {
@@ -103,10 +105,10 @@ export const siteConfig = {
       internal: true,
       name: "あみしるべ",
       category: "App",
-      platform: "iPhone",
+      platform: "iPhone / iPad",
       tagline: "編みかけに、しおりを。",
       description: "目数と段数を声で数えて、途中の一枚も編み上がりも残せる編み物カウンター。",
-      href: "/works/amishirube/",
+      href: appPath("ja"),
       appStoreUrl: null,
       screenshots: ["/brand/amishirube/counter.webp", "/brand/amishirube/photo.webp"],
     },
@@ -153,9 +155,10 @@ export const amishirube: Product = siteConfig.products[3];
 
 export const amishirubeEnglish: Product = {
   ...amishirube,
+  href: appPath("en"),
   name: "Amishirube",
   tagline: "A bookmark for your knitting.",
-  description: "Count stitches and rows by voice in Japanese. Save photos along the way.",
+  description: "Count stitches and rows by voice. Save photos as you knit.",
 };
 
 // LINEスタンプショップのURL（2026-11-13 販売開始）。

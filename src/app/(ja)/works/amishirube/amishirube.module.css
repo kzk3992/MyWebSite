@@ -275,3 +275,20 @@
   .prose dl div { grid-template-columns: 1fr; gap: 3px; }
   .prose dd { padding-left: 1em; }
 }
+
+.book:lang(en) { --serif: Georgia, "Times New Roman", serif; line-height: 1.7; }
+.book:lang(en) :is(h1, h2) { letter-spacing: -.02em; line-height: 1.2; text-wrap: balance; }
+.book:lang(en) .intro h1 { padding-left: 0; }
+.book:lang(en) .intro p { max-width: 38ch; letter-spacing: normal; text-wrap: pretty; }
+.book:lang(en) .brand small { letter-spacing: normal; }
+.book:lang(en) .commands button { line-height: 1.35; padding: 10px 7px; text-wrap: balance; }
+.book:lang(en) .chapter p { line-height: 1.75; }
+.book:lang(en) .prose dl div { column-gap: 18px; }
+.book:lang(zh-Hant) { --serif: "Songti TC", "Noto Serif TC", serif; }
+.colophon p { margin-inline: auto; max-width: 65ch; text-wrap: pretty; }
+.spread { scroll-margin-top: 74px; }
+@media (max-width: 740px) {
+  .book:lang(en) .intro p { margin-inline: auto; max-width: 92%; }
+  .book:lang(en) .intro h1 { font-size: clamp(2.1rem, 10.5vw, 3.4rem); }
+  .book:lang(en) .tally b { font-size: clamp(2rem, 10vw, 3.25rem); }
+}

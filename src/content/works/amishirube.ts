@@ -15,18 +15,18 @@ export const workData = {
     url,
     image: new URL("/brand/amishirube/icon.webp", siteConfig.baseUrl).href,
     operatingSystem: "iOS 17.0+",
-    inLanguage: "ja",
+    inLanguage: ["ja", "en", "zh-Hant"],
     applicationCategory: "LifestyleApplication",
     publisher: { "@type": "Organization", name: siteConfig.brandName, url: siteConfig.baseUrl },
   },
   meta: [
     ["Category", "アプリ"],
-    ["Platform", "iPhone（iOS 17以降）"],
+    ["Platform", "iPhone・iPad（iOS／iPadOS 17以降）"],
     ["Status", amishirube.appStoreUrl ? "公開中" : "公開準備中"],
   ],
   overviewTitle: "編みかけの続きから",
   overview: [
-    "日本語の端末内音声認識が使えるiPhoneでは「3つ進めて」で3目、「次の段」で1段進めます。タップだけでも操作できます。",
+    "音声は日本語・英語・台湾華語に対応。端末内認識が使える場合、日本語なら「3つ進めて」で3目、「次の段」で1段進めます。タップだけでも操作できます。",
     "作品アルバムに途中経過や完成写真を記録できます。1作品目は利用期限なしで無料。2作品目以降の追加は買い切りのアプリ内購入です。",
   ],
   links: [

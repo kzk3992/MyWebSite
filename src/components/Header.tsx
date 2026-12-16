@@ -2,14 +2,27 @@
 
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { languageSwitchPath, navigation, shellText, type Locale } from "@/i18n/site";
+import { languageSwitchPath, navigation, shellText } from "@/i18n/site";
+import { appLocales, appPath, appSection, type AppLocale } from "@/i18n/amishirube";
 import { Container } from "./Container";
 import styles from "./components.module.css";
 
-export function Header({ locale }: { locale: Locale }) {
+export function Header({ locale }: { locale: AppLocale }) {
   const pathname = usePathname();
   const text = shellText[locale];
-  const languageHref = languageSwitchPath(pathname, locale);
+  const section = appSection(pathname, locale);
+  const names = { ja: "日本語", en: "English", "zh-Hant": "繁體中文" };
+  const languageLinks = section === undefined ? null : (
+    <span className={styles.appLanguages}>
+      {appLocales.map(lang => (
+        <a key={lang} href={appPath(lang, section)} hrefLang={lang} lang={lang}
+           aria-current={lang === locale ? "page" : undefined} aria-label={names[lang]}>
+          {lang === "zh-Hant" ? "繁中" : lang.toUpperCase()}
+        </a>
+      ))}
+    </span>
+  );
+  const languageHref = languageSwitchPath(pathname, locale === "zh-Hant" ? "en" : locale);
   const otherLocale = locale === "ja" ? "EN" : "JA";
 
   return (
@@ -25,14 +38,14 @@ export function Header({ locale }: { locale: Locale }) {
               {item.label}
             </a>
           ))}
-          <a className={styles.languageSwitch} href={languageHref} hrefLang={locale === "ja" ? "en" : "ja"} aria-label={text.switchLanguage}>
+          {languageLinks ?? <a className={styles.languageSwitch} href={languageHref} hrefLang={locale === "ja" ? "en" : "ja"} aria-label={text.switchLanguage}>
             <span aria-current="page">{locale.toUpperCase()}</span><i>/</i><b>{otherLocale}</b>
-          </a>
+          </a>}
         </nav>
         <div className={styles.mobileHeaderActions}>
-          <a className={`${styles.languageSwitch} ${styles.mobileLanguageSwitch}`} href={languageHref} hrefLang={locale === "ja" ? "en" : "ja"} aria-label={text.switchLanguage}>
+          {languageLinks ?? <a className={`${styles.languageSwitch} ${styles.mobileLanguageSwitch}`} href={languageHref} hrefLang={locale === "ja" ? "en" : "ja"} aria-label={text.switchLanguage}>
             <span aria-current="page">{locale.toUpperCase()}</span><i>/</i><b>{otherLocale}</b>
-          </a>
+          </a>}
           <details className={styles.mobileMenu}>
             <summary aria-label={text.openMenu}>
               <span className={styles.menuIcon} aria-hidden="true"><i /><i /><i /></span>

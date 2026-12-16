@@ -402,13 +402,13 @@ export function WorksCarousel({ items, locale }: { items: CarouselItem[]; locale
                       <a
                         ref={(element) => { cardRefs.current[index] = element; }}
                         href={item.detailHref ?? item.href}
-                        hrefLang={item.detailHref ? "ja" : undefined}
+                        hrefLang={item.detailHref ? (item.detailHref.startsWith("/en/") ? "en" : "ja") : undefined}
                         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                         draggable={false}
                         className={styles.card}
                         style={{ "--ac": item.accent, filter: depth.filter } as CSSProperties}
                         tabIndex={depth.hidden ? -1 : 0}
-                        aria-label={copy.open(item.title, Boolean(item.detailHref))}
+                        aria-label={copy.open(item.title, Boolean(item.detailHref?.startsWith("/works/")))}
                         onClick={(event) => {
                           // ドラッグ直後にポインターが生成するクリックのみ止める。Enter 等の起動は止めない。
                           if (suppressClick.current && event.detail > 0) {
@@ -491,7 +491,7 @@ export function WorksCarousel({ items, locale }: { items: CarouselItem[]; locale
                 <span className={styles.indexStatus}>{item.status}</span>
               </span>
               <span className={styles.indexLinks}>
-                <a href={item.href} hrefLang={item.href === item.detailHref ? "ja" : undefined} {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{item.ctaLabel} →</a>
+                <a href={item.href} hrefLang={item.href === item.detailHref ? (item.detailHref.startsWith("/en/") ? "en" : "ja") : undefined} {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{item.ctaLabel} →</a>
                 {item.storeUrl && <a href={item.storeUrl} target="_blank" rel="noopener noreferrer">{item.storeLabel} →</a>}
                 {item.detailHref && item.detailHref !== item.href && <a href={item.detailHref} hrefLang="ja">{copy.more} →</a>}
               </span>

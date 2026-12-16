@@ -24,7 +24,7 @@ export type CarouselItem = {
   ctaLabel: string;
   storeUrl: string | null;
   storeLabel: string;
-  /** カルーセルと作品一覧から開く、サイト内の作品詳細ページ（現在は日本語のみ） */
+  /** カルーセルと作品一覧から開く、サイト内の作品詳細ページ */
   detailHref: string | null;
   visual: CarouselVisual;
 };
@@ -35,14 +35,13 @@ type Copy = { ja: string; en: string };
 const detailPaths: Readonly<Record<string, string | undefined>> = {
   uzmera: "/works/uzmera/",
   hirame: "/works/hirame/",
-  amishirube: amishirube.href,
   mahou: "/works/mahou/",
   "uzume-line-stickers": "/works/uzume-stamps/",
 };
 
 // products / goodsItems に項目がない表示用の文言だけを slug ごとに持つ。
 const presentation: Record<string, { accent: string; status?: Copy; cta: Copy; label: Copy }> = {
-  amishirube: { accent: "#c08da9", status: { ja: "公開準備中", en: "Coming soon" }, cta: { ja: "あみしるべを見る", en: "Explore in Japanese" }, label: { ja: "iOS APP", en: "iOS APP" } },
+  amishirube: { accent: "#c08da9", status: { ja: "公開準備中", en: "Coming soon" }, cta: { ja: "あみしるべを見る", en: "Explore Amishirube" }, label: { ja: "iOS APP", en: "iOS APP" } },
   uzmera: { accent: "#e58aa5", status: { ja: "公開中", en: "Available" }, cta: { ja: "公式サイトを見る", en: "Visit official site" }, label: { ja: "iOS APP", en: "iOS APP" } },
   hirame: { accent: "#e8b64c", cta: { ja: "機能を見る", en: "View features" }, label: { ja: "iOS APP", en: "iOS APP" } },
   mahou: { accent: "#8b7fd6", status: { ja: "公開中", en: "Available" }, cta: { ja: "ブラウザで今すぐ遊ぶ", en: "Play in browser" }, label: { ja: "BROWSER GAME", en: "BROWSER GAME" } },
@@ -87,7 +86,7 @@ function fromProduct(product: Product, locale: Locale): CarouselItem {
     ctaLabel: ja ? view.cta.ja : view.cta.en,
     storeUrl: product.appStoreUrl,
     storeLabel: ja ? "App Storeで見る" : "View on the App Store",
-    detailHref: detailPaths[product.slug] ?? null,
+    detailHref: product.internal ? product.href : detailPaths[product.slug] ?? null,
     visual: productVisual(product, locale),
   };
 }

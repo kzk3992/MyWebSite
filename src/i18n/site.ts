@@ -4,12 +4,12 @@ export const localeRoutes = {
   "/": "/en/",
   "/works/": "/en/works/",
   "/goods/": "/en/goods/",
-  "/works/amishirube/": "/en/works/",
-  "/works/amishirube/privacy/": "/en/works/",
-  "/works/amishirube/terms/": "/en/works/",
+  "/works/amishirube/": "/en/works/amishirube/",
+  "/works/amishirube/privacy/": "/en/works/amishirube/privacy/",
+  "/works/amishirube/terms/": "/en/works/amishirube/terms/",
   "/about/": "/en/about/",
   "/support/": "/en/support/",
-  "/works/amishirube/support/": "/en/support/",
+  "/works/amishirube/support/": "/en/works/amishirube/support/",
   // 一覧ページ（日本語のみ）の英語版はないので、英語トップへ
   "/privacy/": "/en/",
   "/terms/": "/en/",
@@ -51,6 +51,11 @@ export function englishAlternates(japanese: string, english: string) {
 }
 
 export const navigation = {
+  "zh-Hant": [
+    { label: "作品集（英文）", href: "/en/works/" },
+    { label: "關於工作室（英文）", href: "/en/about/" },
+    { label: "使用支援", href: "/zh-hant/works/amishirube/support/" },
+  ],
   ja: [
     { label: "Works", href: "/works/" },
     { label: "Notes", href: "/notes/" },
@@ -82,6 +87,16 @@ export const footerLinks = {
 } as const;
 
 export const shellText = {
+  "zh-Hant": {
+    brandHome: "Mika Spark Studio 首頁（英文）",
+    mainNavigation: "主要導覽",
+    mobileNavigation: "行動版導覽",
+    openMenu: "開啟選單",
+    switchLanguage: "切換語言",
+    footerNavigation: "頁尾導覽",
+    backToTop: "回到頁首",
+    skipToContent: "跳至主要內容",
+  },
   ja: {
     brandHome: "Mika Spark Studio ホーム",
     mainNavigation: "メインナビゲーション",

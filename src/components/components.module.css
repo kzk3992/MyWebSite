@@ -211,3 +211,20 @@
   .legalDates, .legalDates div { align-items: flex-start; flex-direction: column; gap: 8px; }
   .legalDates { gap: 16px; }
 }
+
+.appLanguages { display: flex; align-items: stretch; }
+.appLanguages a, .nav .appLanguages a {
+  display: grid; place-items: center; min-width: 44px; min-height: 44px;
+  font-size: .75rem; font-weight: 650; text-decoration: none; color: #694769;
+}
+.appLanguages a[aria-current], .nav .appLanguages a[aria-current] {
+  color: #49244c; background: #f9edf2; text-decoration: underline; text-underline-offset: .28em;
+}
+@media (max-width: 420px) {
+  .headerInner:has(.appLanguages) { gap: 4px; }
+  .mobileHeaderActions:has(.appLanguages) { gap: 4px; }
+  .headerInner:has(.appLanguages) .brand { gap: 4px; }
+}
+@media (max-width: 355px) {
+  .headerInner:has(.appLanguages) .brand span { display: none; }
+}
