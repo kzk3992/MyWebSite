@@ -19,7 +19,9 @@ export const metadata: Metadata = {
 };
 
 export default function NotesPage() {
-  const notes = getAllNotes();
+  const notes = getAllNotes().filter(
+    (note) => !note.lang || note.lang === "ja",
+  );
   return (
     <>
       <section className={styles.pageHero}>

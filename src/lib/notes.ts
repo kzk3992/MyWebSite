@@ -12,6 +12,7 @@ export type NoteMeta = {
   title: string;
   date: string;
   description: string;
+  lang?: string;
 };
 
 const notesDirectory = join(process.cwd(), "src", "content", "notes");
@@ -167,6 +168,7 @@ export function getAllNotes(): NoteMeta[] {
         title: meta.title ?? slug,
         date: meta.date ?? "",
         description: meta.description ?? "",
+        lang: meta.lang,
       };
     })
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
