@@ -11,6 +11,8 @@ const DOWNLOAD_BASE_V3 = "https://dl.mikaspark.com/free-bgm/vol3";
 const ZIP_URL_V3 = `${DOWNLOAD_BASE_V3}/FLUTE_and_CO_Vol3_The_Velvet_Hour.zip`;
 const DOWNLOAD_BASE_V4 = "https://dl.mikaspark.com/free-bgm/vol4";
 const ZIP_URL_V4 = `${DOWNLOAD_BASE_V4}/FLUTE_and_CO_Vol4_A_Cozy_Little_Christmas.zip`;
+const DOWNLOAD_BASE_V5 = "https://dl.mikaspark.com/free-bgm/vol5";
+const ZIP_URL_V5 = `${DOWNLOAD_BASE_V5}/FLUTE_and_CO_Vol5_Morning_Circuit.zip`;
 const YOUTUBE_URL = "https://www.youtube.com/@FluteAndCo";
 
 type Track = { title: string; duration: string; file: string };
@@ -68,6 +70,19 @@ const tracksVol4: Track[] = [
   { title: "Winter's Last Embers", duration: "2:42", file: "10-winters-last-embers.mp3" },
 ];
 
+const tracksVol5: Track[] = [
+  { title: "Morning on the Boulevard", duration: "2:57", file: "01-morning-on-the-boulevard.mp3" },
+  { title: "Sidewalk Swagger", duration: "2:56", file: "02-sidewalk-swagger.mp3" },
+  { title: "Sidewalk Sprint", duration: "2:47", file: "03-sidewalk-sprint.mp3" },
+  { title: "Seven O'Clock Rush", duration: "2:54", file: "04-seven-oclock-rush.mp3" },
+  { title: "Sun on the Dashboard", duration: "2:56", file: "05-sun-on-the-dashboard.mp3" },
+  { title: "Every Green Light", duration: "2:54", file: "06-every-green-light.mp3" },
+  { title: "Coffee in the Early Light", duration: "2:57", file: "07-coffee-in-the-early-light.mp3" },
+  { title: "8:15 Platform Rush", duration: "2:51", file: "08-815-platform-rush.mp3" },
+  { title: "The Second Cup", duration: "2:46", file: "09-the-second-cup.mp3" },
+  { title: "Morning Ledger", duration: "2:28", file: "10-morning-ledger.mp3" },
+];
+
 /** FAQ本文とFAQPage JSON-LDは同じ正本から生成する（内容を一致させるため）。 */
 const FAQ = [
   {
@@ -104,6 +119,11 @@ const FAQ = [
     question: 'What is Vol.4 "A Cozy Little Christmas"?',
     answer:
       "Vol.4 is a set of 10 flute-and-piano Christmas jazz tracks (28 minutes in total) themed on a cozy Christmas by the hearth. All 10 tracks can be downloaded as MP3 files from this page.",
+  },
+  {
+    question: 'What is Vol.5 "Morning Circuit"?',
+    answer:
+      "Vol.5 is a set of 10 flute and Hammond organ trio soul jazz tracks (28 minutes in total) themed on the morning drive into the city. All 10 tracks can be downloaded as MP3 files from this page.",
   },
   {
     question: "Do I need to ask permission before using a track?",
@@ -179,6 +199,23 @@ const albumJsonLdVol4 = {
   })),
 };
 
+const albumJsonLdVol5 = {
+  "@context": "https://schema.org",
+  "@type": "MusicAlbum",
+  name: "Morning Circuit (Vol.5)",
+  byArtist: { "@type": "MusicGroup", name: "FLUTE & CO." },
+  publisher: { "@type": "Organization", name: "Mika Spark Studio", url: "https://mikaspark.com/" },
+  genre: ["Jazz", "Soul Jazz"],
+  numTracks: tracksVol5.length,
+  url: "https://mikaspark.com/free-bgm/",
+  license: "https://mikaspark.com/free-bgm/#license",
+  track: tracksVol5.map((track, index) => ({
+    "@type": "MusicRecording",
+    position: index + 1,
+    name: track.title,
+  })),
+};
+
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -196,6 +233,7 @@ export default function FreeBgmPage() {
       <JsonLd data={albumJsonLdVol2} />
       <JsonLd data={albumJsonLdVol3} />
       <JsonLd data={albumJsonLdVol4} />
+      <JsonLd data={albumJsonLdVol5} />
       <JsonLd data={faqJsonLd} />
       <header className={styles.topbar}>
         <p className={styles.brand}>FLUTE &amp; CO.</p>
@@ -400,6 +438,53 @@ export default function FreeBgmPage() {
                   aria-label={`Play ${track.title}`}
                 />
                 <a className={styles.trackDl} href={`${DOWNLOAD_BASE_V4}/${track.file}`} download>
+                  Download
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className={styles.volume} aria-labelledby="vol5-heading">
+          <div className={styles.volumeHead}>
+            <img
+              className={styles.cover}
+              src="/brand/flute-and-co/vol5-cover.jpg"
+              alt="Cover art for Vol. 5 — Morning Circuit (Morning on the Boulevard)"
+              width={720}
+              height={720}
+              loading="lazy"
+            />
+            <div className={styles.volumeHeadText}>
+              <h2 id="vol5-heading" className={styles.volumeTitle}>
+                Vol. 5 — Morning Circuit
+              </h2>
+              <p className={styles.volumeMeta}>Flute &amp; Organ Trio · Soul Jazz · 10 tracks · MP3 320 kbps</p>
+            </div>
+            <a className={styles.zipButton} href={ZIP_URL_V5}>
+              Download all (ZIP, 65 MB)
+            </a>
+          </div>
+          <p className={styles.volumeText}>
+            Morning Circuit: a concert flute riding over a Hammond organ trio — swirling Leslie
+            chords, deep bass pedals, and a crisp backbeat. Ten original soul jazz pieces for
+            the morning drive, the first coffee, and getting work moving.
+          </p>
+
+          <ol className={styles.tracks}>
+            {tracksVol5.map((track, index) => (
+              <li className={styles.track} key={track.file}>
+                <span className={styles.trackNo}>{String(index + 1).padStart(2, "0")}</span>
+                <span className={styles.trackTitle}>{track.title}</span>
+                <span className={styles.trackDuration}>{track.duration}</span>
+                <audio
+                  className={styles.player}
+                  controls
+                  preload="none"
+                  src={`${DOWNLOAD_BASE_V5}/${track.file}`}
+                  aria-label={`Play ${track.title}`}
+                />
+                <a className={styles.trackDl} href={`${DOWNLOAD_BASE_V5}/${track.file}`} download>
                   Download
                 </a>
               </li>
