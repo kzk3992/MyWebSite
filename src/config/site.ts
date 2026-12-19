@@ -109,7 +109,7 @@ export const siteConfig = {
       tagline: "編みかけに、しおりを。",
       description: "目数と段数を声で数えて、途中の一枚も編み上がりも残せる編み物カウンター。",
       href: appPath("ja"),
-      appStoreUrl: null,
+      appStoreUrl: "https://apps.apple.com/app/id6847676490",
       screenshots: ["/brand/amishirube/counter.webp", "/brand/amishirube/photo.webp"],
     },
   ] satisfies readonly Product[],
